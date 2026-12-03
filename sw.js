@@ -1,5 +1,5 @@
-/* Service Worker - Lịch Công Tác (PWA ngoại tuyến cho iOS & trình duyệt) */
-const CACHE_NAME = 'lich-cong-tac-pwa-v4.9';
+/* Service Worker - Lịch Công Tác Pro (Apple Pro PWA v5.0) */
+const CACHE_NAME = 'lich-cong-tac-apple-pro-v5.0';
 const CORE_ASSETS = [
   './',
   './index.html',

@@ -1,14 +1,14 @@
 {
-  "name": "Lịch Công Tác",
+  "name": "Lịch Công Tác Pro",
   "short_name": "Lịch Công Tác",
-  "description": "Ứng dụng quản lý lịch công tác tuần/tháng, âm lịch, nhắc việc, thống kê và xuất Word/PDF ngoại tuyến.",
+  "description": "Lịch công tác tuần/tháng chuẩn Apple Pro — ngoại tuyến trên iPhone/iPad, xuất Word, PDF, ảnh PNG gửi Zalo và Lịch iPhone (.ics).",
   "lang": "vi",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f3f6fa",
-  "theme_color": "#0b2545",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
   "icons": [
     {
       "src": "icon-192.png",

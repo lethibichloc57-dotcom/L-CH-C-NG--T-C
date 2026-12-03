@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b2545">
+<meta name="theme-color" content="#f5f5f7" id="metaThemeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default" id="metaStatusBar">
 <meta name="apple-mobile-web-app-title" content="Lịch công tác">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -431,17 +431,967 @@ textarea{min-height:56px}
  #iosInstallBanner,#pwaStatusBar{display:none!important}
 }
 </style>
+<style id="appleProUi2026">
+/* ==========================================================================
+   APPLE PRO EDITION (iPhone 18 Pro — Natural & Space Black Titanium)
+   Chỉ áp dụng trên màn hình; giữ nguyên tuyệt đối chuẩn in hành chính A4.
+   ========================================================================== */
+@media screen {
+ :root{
+  --ap-bg:#f5f5f7;
+  --ap-surface:#ffffff;
+  --ap-surface-2:#f2f2f7;
+  --ap-glass:rgba(255,255,255,0.82);
+  --ap-ink:#1d1d1f;
+  --ap-muted:#6e6e73;
+  --ap-line:rgba(0,0,0,0.08);
+  --ap-line-strong:rgba(0,0,0,0.14);
+  --ap-accent:#0071e3;
+  --ap-accent-hover:#0077ed;
+  --ap-accent-soft:rgba(0,113,227,0.10);
+  --ap-success:#248a3d;
+  --ap-success-soft:rgba(36,138,61,0.12);
+  --ap-warn:#c96900;
+  --ap-warn-soft:rgba(245,158,11,0.14);
+  --ap-danger:#d70015;
+  --ap-danger-soft:rgba(215,0,21,0.11);
+  --ap-shadow-sm:0 1px 3px rgba(0,0,0,0.04),0 1px 2px rgba(0,0,0,0.03);
+  --ap-shadow-md:0 8px 28px rgba(0,0,0,0.06),0 1px 3px rgba(0,0,0,0.04);
+  --ap-radius-xl:22px;
+  --ap-radius-lg:16px;
+  --ap-radius-md:12px;
+  --ap-radius-sm:9px;
+ }
+ html[data-theme="dark"]{
+  --ap-bg:#000000;
+  --ap-surface:#161618;
+  --ap-surface-2:#242426;
+  --ap-glass:rgba(22,22,24,0.82);
+  --ap-ink:#f5f5f7;
+  --ap-muted:#98989d;
+  --ap-line:rgba(255,255,255,0.10);
+  --ap-line-strong:rgba(255,255,255,0.17);
+  --ap-accent:#0a84ff;
+  --ap-accent-hover:#409cff;
+  --ap-accent-soft:rgba(10,132,255,0.18);
+  --ap-success:#30d158;
+  --ap-success-soft:rgba(48,209,88,0.16);
+  --ap-warn:#ff9f0a;
+  --ap-warn-soft:rgba(255,159,10,0.18);
+  --ap-danger:#ff453a;
+  --ap-danger-soft:rgba(255,69,58,0.18);
+  --ap-shadow-sm:0 1px 3px rgba(0,0,0,0.35);
+  --ap-shadow-md:0 10px 32px rgba(0,0,0,0.55);
+ }
+
+ html{background:var(--ap-bg)!important;color-scheme:light}
+ html[data-theme="dark"]{color-scheme:dark}
+ body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif!important;
+  background:var(--ap-bg)!important;
+  color:var(--ap-ink)!important;
+  max-width:1080px!important;
+  margin:0 auto!important;
+  padding-top:max(10px,env(safe-area-inset-top))!important;
+  padding-left:max(14px,env(safe-area-inset-left))!important;
+  padding-right:max(14px,env(safe-area-inset-right))!important;
+  padding-bottom:calc(104px + env(safe-area-inset-bottom))!important;
+  letter-spacing:-0.01em;
+ }
+ @media(max-width:600px){
+  body{
+   padding-left:max(12px,env(safe-area-inset-left))!important;
+   padding-right:max(12px,env(safe-area-inset-right))!important;
+  }
+ }
+
+ /* --- 1. Apple Pro Frosted Header --- */
+ .app-header{
+  position:relative!important;
+  background:var(--ap-glass)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(180%)!important;
+  backdrop-filter:blur(22px) saturate(180%)!important;
+  color:var(--ap-ink)!important;
+  border:1px solid var(--ap-line)!important;
+  border-radius:var(--ap-radius-xl)!important;
+  padding:14px 16px 13px!important;
+  margin:2px 0 12px!important;
+  text-align:left!important;
+  box-shadow:var(--ap-shadow-md)!important;
+ }
+ .ap-head-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+ }
+ .ap-brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+ }
+ .ap-logo-badge{
+  width:38px;height:38px;
+  border-radius:11px;
+  background:linear-gradient(145deg,#1d4ed8 0%,#0a84ff 48%,#111827 100%);
+  color:#fff;
+  font-weight:800;
+  font-size:13px;
+  letter-spacing:.03em;
+  display:flex;align-items:center;justify-content:center;
+  flex:0 0 auto;
+  box-shadow:0 3px 10px rgba(10,132,255,0.28),inset 0 1px 0 rgba(255,255,255,0.35);
+ }
+ .app-title{justify-content:flex-start!important;gap:7px!important;flex-wrap:wrap}
+ .app-title h2{
+  margin:0!important;
+  color:var(--ap-ink)!important;
+  font-size:clamp(19px,4.8vw,24px)!important;
+  font-weight:750!important;
+  letter-spacing:-0.025em!important;
+  line-height:1.15!important;
+  text-shadow:none!important;
+ }
+ .ap-pro-chip{
+  display:inline-flex;align-items:center;
+  padding:2px 7px;
+  border-radius:999px;
+  font-size:10px;font-weight:800;letter-spacing:.08em;
+  background:var(--ap-accent-soft);
+  color:var(--ap-accent);
+  border:1px solid rgba(0,113,227,0.22);
+ }
+ .ap-head-actions{
+  display:flex;align-items:center;gap:6px;flex:0 0 auto;
+ }
+ .ap-icon-btn{
+  height:38px!important;min-height:38px!important;min-width:38px!important;
+  padding:0 11px!important;
+  border-radius:999px!important;
+  border:1px solid var(--ap-line-strong)!important;
+  background:var(--ap-surface-2)!important;
+  color:var(--ap-ink)!important;
+  font-size:14px!important;font-weight:650!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+  box-shadow:none!important;
+  cursor:pointer;
+ }
+ .ap-icon-btn:hover{background:var(--ap-accent-soft)!important;color:var(--ap-accent)!important;border-color:rgba(0,113,227,0.3)!important}
+ .ap-icon-btn.active{background:var(--ap-accent)!important;color:#fff!important;border-color:var(--ap-accent)!important}
+ .app-header .month{
+  margin:8px 0 0!important;
+  color:var(--ap-muted)!important;
+  font-size:13px!important;
+  font-weight:550!important;
+  line-height:1.4!important;
+  text-shadow:none!important;
+  text-align:left!important;
+ }
+ .pwa-status-bar{
+  margin:7px 0 0!important;
+  background:var(--ap-success-soft)!important;
+  color:var(--ap-success)!important;
+  border:1px solid transparent!important;
+  font-size:11.5px!important;font-weight:650!important;
+  padding:3px 10px!important;
+ }
+ .pwa-status-bar.offline{
+  background:var(--ap-warn-soft)!important;
+  color:var(--ap-warn)!important;
+ }
+
+ /* --- 2. iOS Install Banner (minimal) --- */
+ .ios-install-banner{
+  background:var(--ap-surface)!important;
+  border:1px solid var(--ap-line-strong)!important;
+  border-radius:var(--ap-radius-lg)!important;
+  color:var(--ap-ink)!important;
+  box-shadow:var(--ap-shadow-sm)!important;
+  margin:0 0 12px!important;
+  font-size:13px!important;
+ }
+ .ios-install-banner strong{color:var(--ap-accent)!important}
+ .ios-install-banner button{
+  background:var(--ap-surface-2)!important;
+  color:var(--ap-ink)!important;
+  border-color:var(--ap-line-strong)!important;
+  border-radius:999px!important;
+ }
+
+ /* --- 3. Today Hero Dashboard Card (Apple Pro Widget) --- */
+ .ap-hero{
+  background:var(--ap-surface);
+  border:1px solid var(--ap-line);
+  border-radius:var(--ap-radius-xl);
+  padding:14px 16px;
+  margin:0 0 12px;
+  box-shadow:var(--ap-shadow-md);
+  display:grid;
+  gap:11px;
+ }
+ .ap-hero-grid{
+  display:grid;
+  grid-template-columns:1.25fr 1fr;
+  gap:10px;
+ }
+ @media(max-width:560px){.ap-hero-grid{grid-template-columns:1fr}}
+ .ap-hero-box{
+  background:var(--ap-surface-2);
+  border-radius:var(--ap-radius-md);
+  padding:11px 13px;
+  display:flex;flex-direction:column;justify-content:center;gap:4px;
+ }
+ .ap-hero-kicker{
+  font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--ap-muted);
+ }
+ .ap-hero-main{
+  font-size:15px;font-weight:700;color:var(--ap-ink);line-height:1.35;
+ }
+ .ap-hero-sub{
+  font-size:12.5px;color:var(--ap-muted);line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ }
+ .ap-progress-track{
+  height:6px;border-radius:999px;background:var(--ap-line-strong);overflow:hidden;margin-top:4px;
+ }
+ .ap-progress-fill{
+  height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--ap-accent),#30d158);
+  width:0%;transition:width .25s ease;
+ }
+ .ap-hero-quick{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
+ }
+ .ap-pill-btn{
+  min-height:40px!important;
+  padding:7px 8px!important;
+  border-radius:var(--ap-radius-md)!important;
+  border:1px solid var(--ap-line)!important;
+  background:var(--ap-surface-2)!important;
+  color:var(--ap-ink)!important;
+  font-size:12.5px!important;font-weight:650!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+  cursor:pointer;box-shadow:none!important;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ }
+ .ap-pill-btn:hover{background:var(--ap-accent-soft)!important;color:var(--ap-accent)!important;border-color:rgba(0,113,227,0.28)!important}
+ .ap-pill-btn.primary{
+  background:var(--ap-accent)!important;
+  color:#fff!important;
+  border-color:var(--ap-accent)!important;
+ }
+ .ap-pill-btn.primary:hover{background:var(--ap-accent-hover)!important;color:#fff!important}
+
+ /* --- 4. Authentic iOS Segmented Control --- */
+ .viewtabs{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:4px!important;
+  max-width:none!important;
+  margin:0 0 12px!important;
+  padding:4px!important;
+  background:var(--ap-surface-2)!important;
+  border:1px solid var(--ap-line)!important;
+  border-radius:14px!important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,0.04)!important;
+ }
+ .viewtabs button{
+  min-height:40px!important;
+  padding:6px 4px!important;
+  border-radius:10px!important;
+  border:0!important;
+  background:transparent!important;
+  color:var(--ap-muted)!important;
+  font-size:clamp(12px,3vw,14px)!important;
+  font-weight:650!important;
+  box-shadow:none!important;
+ }
+ .viewtabs button.active{
+  background:var(--ap-surface)!important;
+  color:var(--ap-ink)!important;
+  box-shadow:0 2px 8px rgba(0,0,0,0.10),0 1px 2px rgba(0,0,0,0.05)!important;
+ }
+
+ /* --- 5. Unified Month Nav & Search Bar --- */
+ .ap-control-card{
+  background:var(--ap-surface);
+  border:1px solid var(--ap-line);
+  border-radius:var(--ap-radius-lg);
+  padding:10px 12px;
+  margin:0 0 12px;
+  box-shadow:var(--ap-shadow-sm);
+  display:grid;
+  gap:9px;
+ }
+ .month-nav.toolbar{
+  display:grid!important;
+  grid-template-columns:auto 1fr auto!important;
+  align-items:center!important;
+  gap:8px!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  max-width:none!important;
+ }
+ .month-nav button{
+  min-height:38px!important;
+  padding:7px 13px!important;
+  border-radius:999px!important;
+  border:1px solid var(--ap-line-strong)!important;
+  background:var(--ap-surface-2)!important;
+  color:var(--ap-ink)!important;
+  font-size:13px!important;
+  font-weight:650!important;
+  box-shadow:none!important;
+ }
+ .month-nav button:hover{background:var(--ap-accent-soft)!important;color:var(--ap-accent)!important}
+ .ap-month-pill{
+  text-align:center;
+  font-size:15px;
+  font-weight:750;
+  color:var(--ap-ink);
+  letter-spacing:-0.015em;
+ }
+ .ap-search-row{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:7px;
+  align-items:center;
+ }
+ .ap-search-row input[type="search"]{
+  width:100%!important;
+  min-height:40px!important;
+  padding:8px 13px!important;
+  border-radius:11px!important;
+  border:1px solid var(--ap-line-strong)!important;
+  background:var(--ap-surface-2)!important;
+  color:var(--ap-ink)!important;
+  font-size:16px!important;
+  font-weight:500!important;
+ }
+ .ap-search-row input[type="search"]::placeholder{color:var(--ap-muted)}
+ .ap-search-row button#runSearch{
+  min-height:40px!important;
+  padding:0 14px!important;
+  border-radius:11px!important;
+  border:1px solid var(--ap-line-strong)!important;
+  background:var(--ap-surface-2)!important;
+  color:var(--ap-ink)!important;
+  font-size:13.5px!important;font-weight:650!important;
+  box-shadow:none!important;
+ }
+ .ap-filter-row{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;
+ }
+ .ap-filter-pills{display:flex;gap:6px;flex-wrap:wrap}
+ .ap-filter-btn{
+  min-height:32px!important;
+  padding:4px 11px!important;
+  border-radius:999px!important;
+  border:1px solid var(--ap-line-strong)!important;
+  background:transparent!important;
+  color:var(--ap-muted)!important;
+  font-size:12.5px!important;font-weight:650!important;
+  cursor:pointer;
+ }
+ .ap-filter-btn.active{
+  background:var(--ap-ink)!important;
+  color:var(--ap-surface)!important;
+  border-color:var(--ap-ink)!important;
+ }
+
+ /* --- 6. Collapsible Apple Pro Tools Drawer --- */
+ .ap-tools-drawer{
+  background:var(--ap-surface);
+  border:1px solid var(--ap-line-strong);
+  border-radius:var(--ap-radius-xl);
+  padding:14px;
+  margin:0 0 14px;
+  box-shadow:var(--ap-shadow-md);
+  display:grid;
+  gap:14px;
+ }
+ .ap-tools-group{display:grid;gap:8px}
+ .ap-tools-label{
+  font-size:11.5px;font-weight:750;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--ap-muted);padding-left:2px;
+ }
+ .ap-tools-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:8px;
+ }
+ .ap-tools-drawer .toolbar,.ap-tools-drawer #weatherPanel{
+  margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;max-width:none!important;
+ }
+ .ap-tools-drawer .quick-day-actions{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+ }
+ @media(min-width:640px){.ap-tools-drawer .quick-day-actions{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+ .ap-tools-drawer button,.ap-tools-drawer label[for="restore"]{
+  min-height:44px!important;
+  border-radius:var(--ap-radius-md)!important;
+  border:1px solid var(--ap-line-strong)!important;
+  background:var(--ap-surface-2)!important;
+  color:var(--ap-ink)!important;
+  font-size:13.5px!important;font-weight:650!important;
+  padding:9px 11px!important;
+  box-shadow:none!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
+ }
+ .ap-tools-drawer button:hover,.ap-tools-drawer label[for="restore"]:hover{
+  background:var(--ap-accent-soft)!important;color:var(--ap-accent)!important;border-color:rgba(0,113,227,0.3)!important;
+ }
+ #weatherOpen{width:100%!important;justify-content:space-between!important}
+ #weatherChooser{
+  margin-top:8px!important;
+  padding:12px!important;
+  border-radius:var(--ap-radius-md)!important;
+  background:var(--ap-surface-2)!important;
+  border:1px solid var(--ap-line)!important;
+ }
+ #weatherChooser label{color:var(--ap-muted)!important;font-size:13px!important}
+ #weatherChooser select{
+  background:var(--ap-surface)!important;
+  color:var(--ap-ink)!important;
+  border:1px solid var(--ap-line-strong)!important;
+  border-radius:10px!important;
+ }
+ #weatherGoogle{
+  background:var(--ap-accent)!important;
+  color:#fff!important;
+  border-radius:11px!important;
+  font-size:15px!important;
+ }
+
+ /* Official Actions Toolbar clean styling */
+ #officialActions{
+  margin:0 0 12px!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  max-width:none!important;
+ }
+ body:not(.in-official-preview) #officialActions{
+  display:none!important;
+ }
+ body.in-official-preview #officialActions{
+  display:flex!important;flex-wrap:wrap!important;
+  background:var(--ap-glass)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(180%)!important;
+  backdrop-filter:blur(18px) saturate(180%)!important;
+  border:1px solid var(--ap-line-strong)!important;
+  border-radius:16px!important;
+  padding:8px!important;
+  margin-bottom:12px!important;
+  box-shadow:var(--ap-shadow-md)!important;
+ }
+ body.in-official-preview #officialActions > button:not(.hidden){
+  min-height:42px!important;border-radius:11px!important;font-size:13.5px!important;font-weight:700!important;
+ }
+ .official-menu{
+  background:var(--ap-surface)!important;
+  color:var(--ap-ink)!important;
+  border:1px solid var(--ap-line-strong)!important;
+  border-radius:var(--ap-radius-lg)!important;
+  box-shadow:var(--ap-shadow-md)!important;
+ }
+ .official-menu label{color:var(--ap-ink)!important}
+ .official-menu select,.official-margin-grid input{
+  background:var(--ap-surface-2)!important;
+  color:var(--ap-ink)!important;
+  border-color:var(--ap-line-strong)!important;
+ }
+ /* Official preview ALWAYS stays crisp paper white + pure black ink even in Dark Mode */
+ #officialPreview .official-paper{
+  background:#ffffff!important;
+  color:#000000!important;
+  border-radius:12px!important;
+  border:1px solid rgba(0,0,0,0.16)!important;
+  box-shadow:0 12px 36px rgba(0,0,0,0.15)!important;
+ }
+ #officialPreview .official-help{
+  background:var(--ap-accent-soft)!important;
+  color:var(--ap-accent)!important;
+  border-radius:12px!important;
+  font-size:13.5px!important;
+ }
+
+ /* Hide extra widgets when inside official preview */
+ body.in-official-preview #todayHero,
+ body.in-official-preview #controlCard,
+ body.in-official-preview #toolsDrawer,
+ body.in-official-preview .note{
+  display:none!important;
+ }
+
+ /* --- 7. Apple Pro Week Cards & Tables --- */
+ #status{
+  text-align:left!important;
+  font-size:12px!important;
+  color:var(--ap-muted)!important;
+  margin:0 4px 10px!important;
+ }
+ #weeks .week{
+  background:var(--ap-surface)!important;
+  border:1px solid var(--ap-line)!important;
+  border-radius:var(--ap-radius-xl)!important;
+  box-shadow:var(--ap-shadow-md)!important;
+  margin-bottom:18px!important;
+  overflow:hidden!important;
+ }
+ #weeks .week-scroll{
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+ }
+ #weeks .weekhead{
+  background:var(--ap-surface-2)!important;
+  color:var(--ap-ink)!important;
+  border-bottom:1px solid var(--ap-line)!important;
+  padding:11px 14px!important;
+  font-size:14.5px!important;
+  font-weight:750!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:wrap!important;
+  gap:8px!important;
+ }
+ .ap-week-title{display:inline-flex;align-items:center;gap:8px}
+ .ap-week-dot{width:9px;height:9px;border-radius:999px;display:inline-block}
+ .ap-week-actions{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+ .ap-mini-btn{
+  min-height:30px!important;
+  padding:4px 9px!important;
+  border-radius:999px!important;
+  border:1px solid var(--ap-line-strong)!important;
+  background:var(--ap-surface)!important;
+  color:var(--ap-ink)!important;
+  font-size:12px!important;
+  font-weight:650!important;
+  cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;
+ }
+ .ap-mini-btn:hover{background:var(--ap-accent-soft)!important;color:var(--ap-accent)!important;border-color:rgba(0,113,227,0.3)!important}
+
+ #weeks .week table{
+  background:transparent!important;
+  margin-bottom:0!important;
+  border-collapse:collapse!important;
+  min-width:740px!important;
+ }
+ #weeks .week table + table{
+  border-top:2px solid var(--ap-line-strong)!important;
+ }
+ #weeks th,#weeks td{
+  border:1px solid var(--ap-line)!important;
+  padding:8px 8px!important;
+ }
+ #weeks th{
+  background:var(--ap-surface-2)!important;
+  color:var(--ap-muted)!important;
+  font-size:11.5px!important;
+  font-weight:700!important;
+  text-transform:uppercase!important;
+  letter-spacing:.04em!important;
+  padding:7px 8px!important;
+ }
+ #weeks .dayhead{
+  background:var(--ap-surface)!important;
+  color:var(--ap-ink)!important;
+  font-size:14.5px!important;
+  font-weight:700!important;
+  padding:10px 12px!important;
+  border-bottom:1px solid var(--ap-line)!important;
+ }
+ #weeks table.outmonth{opacity:.62!important}
+ #weeks table#today{
+  outline:2.5px solid var(--ap-accent)!important;
+  outline-offset:-2px!important;
+  box-shadow:inset 0 0 0 1px var(--ap-accent-soft)!important;
+ }
+ #weeks table#today .dayhead{
+  background:var(--ap-accent-soft)!important;
+  color:var(--ap-ink)!important;
+  border-bottom:1.5px solid rgba(0,113,227,0.3)!important;
+ }
+ .ap-today-badge{
+  display:inline-flex;align-items:center;
+  padding:2px 8px;margin-right:6px;
+  border-radius:999px;
+  background:var(--ap-accent);color:#fff;
+  font-size:10.5px;font-weight:800;letter-spacing:.05em;
+  vertical-align:middle;
+ }
+ /* Crisp readable inputs (no harsh red text everywhere!) */
+ #weeks textarea,#weeks input.entry{
+  color:var(--ap-ink)!important;
+  font-weight:500!important;
+  font-size:15px!important;
+  line-height:1.45!important;
+  padding:4px 5px!important;
+  border-radius:7px!important;
+  background:transparent!important;
+ }
+ #weeks textarea:focus,#weeks input.entry:focus{
+  background:var(--ap-surface-2)!important;
+ }
+ #weeks table#today .entry{
+  background:transparent!important;
+ }
+ #weeks tr.ap-task-done textarea,#weeks tr.ap-task-done input.entry{
+  text-decoration:line-through!important;
+  opacity:.48!important;
+ }
+ #weeks tr.ap-prio-high td:first-child{
+  box-shadow:inset 3.5px 0 0 var(--ap-warn)!important;
+ }
+ #weeks tr.ap-prio-urgent td:first-child{
+  box-shadow:inset 3.5px 0 0 var(--ap-danger)!important;
+ }
+ #weeks tr.ap-prio-urgent{
+  background:var(--ap-danger-soft)!important;
+ }
+ #weeks tr.ap-prio-high{
+  background:var(--ap-warn-soft)!important;
+ }
+ #weeks tr.ap-row-hidden{display:none!important}
+
+ /* Compact row action bar (Done / Priority / Remind / Apple Calendar .ics) */
+ .ap-row-bar{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px;
+  padding:2px 0;
+ }
+ .ap-row-bar button{
+  min-height:30px!important;
+  padding:4px 9px!important;
+  border-radius:999px!important;
+  border:1px solid var(--ap-line-strong)!important;
+  background:var(--ap-surface-2)!important;
+  color:var(--ap-ink)!important;
+  font-size:12px!important;
+  font-weight:650!important;
+  margin:0!important;
+  cursor:pointer;
+ }
+ .ap-row-bar button.ap-done-btn.is-done{
+  background:var(--ap-success-soft)!important;
+  color:var(--ap-success)!important;
+  border-color:rgba(36,138,61,0.35)!important;
+ }
+ .ap-row-bar button.ap-prio-btn.prio-high{
+  background:var(--ap-warn-soft)!important;
+  color:var(--ap-warn)!important;
+  border-color:rgba(245,158,11,0.4)!important;
+ }
+ .ap-row-bar button.ap-prio-btn.prio-urgent{
+  background:var(--ap-danger-soft)!important;
+  color:var(--ap-danger)!important;
+  border-color:rgba(215,0,21,0.38)!important;
+ }
+ .ap-row-bar .remindbtn{
+  background:var(--ap-surface-2)!important;
+  color:var(--ap-ink)!important;
+  border-color:var(--ap-line-strong)!important;
+ }
+ .ap-row-bar .ap-ics-btn{
+  color:var(--ap-accent)!important;
+ }
+
+ /* Day header action buttons (+, -, Chi tiet) */
+ .dayhead .btn,.dayhead .detailBtn{
+  min-height:30px!important;
+  padding:3px 9px!important;
+  border-radius:999px!important;
+  border:1px solid var(--ap-line-strong)!important;
+  background:var(--ap-surface-2)!important;
+  color:var(--ap-ink)!important;
+  font-size:12px!important;
+  font-weight:650!important;
+  margin:2px 3px!important;
+ }
+ .row-resize-handle{
+  background:var(--ap-surface-2)!important;
+  color:var(--ap-muted)!important;
+  border-color:var(--ap-line-strong)!important;
+  border-radius:5px 0 0 0!important;
+ }
+ .week-event-note{
+  background:var(--ap-warn-soft)!important;
+  color:var(--ap-warn)!important;
+  border:1px solid rgba(245,158,11,0.32)!important;
+  border-radius:999px!important;
+  font-size:12px!important;
+  padding:2px 9px!important;
+ }
+ .holiday-badge{
+  display:inline-block!important;
+  background:var(--ap-danger-soft)!important;
+  color:var(--ap-danger)!important;
+  border-radius:999px!important;
+  font-size:11px!important;
+  padding:2px 8px!important;
+  margin:0 4px!important;
+ }
+ .fullmoon-label{
+  font-size:12px!important;
+  color:var(--ap-danger)!important;
+ }
+
+ /* --- 8. Month View, Stats, Reminders & Dialogs (Apple Pro Polish) --- */
+ #monthView .monthgrid{gap:6px!important}
+ .weekday{
+  background:transparent!important;
+  color:var(--ap-muted)!important;
+  font-size:11.5px!important;font-weight:700!important;
+  text-transform:uppercase;
+ }
+ .monthday{
+  background:var(--ap-surface)!important;
+  border:1px solid var(--ap-line)!important;
+  border-radius:13px!important;
+  box-shadow:var(--ap-shadow-sm)!important;
+  padding:7px 6px!important;
+  transition:transform .12s ease,border-color .15s ease;
+ }
+ .monthday:hover{border-color:var(--ap-accent)!important}
+ .monthday .num{color:var(--ap-ink)!important;font-weight:750!important;font-size:14.5px!important}
+ .monthday .lunar{color:var(--ap-muted)!important}
+ .monthday .count{color:var(--ap-accent)!important}
+ .monthday .summary{color:var(--ap-ink)!important;opacity:.85}
+ .monthday.todaymonth{
+  background:var(--ap-accent-soft)!important;
+  outline:2px solid var(--ap-accent)!important;
+  outline-offset:-1px!important;
+  box-shadow:0 4px 14px rgba(0,113,227,0.18)!important;
+  color:var(--ap-ink)!important;
+ }
+ .monthday.todaymonth .num{color:var(--ap-accent)!important;font-size:16px!important}
+ .monthform,.stats,.statdetail,.remindbox,.remindlist,.searchResult{
+  background:var(--ap-surface)!important;
+  color:var(--ap-ink)!important;
+  border:1px solid var(--ap-line)!important;
+  border-radius:var(--ap-radius-lg)!important;
+  box-shadow:var(--ap-shadow-sm)!important;
+ }
+ .monthform input,.monthform textarea,.remindbox select,.remindbox input{
+  background:var(--ap-surface-2)!important;
+  color:var(--ap-ink)!important;
+  border:1px solid var(--ap-line-strong)!important;
+  font-weight:500!important;
+ }
+ .monthform label,.stats h3,#reminderView h3{color:var(--ap-ink)!important}
+ .statcard{
+  background:var(--ap-surface-2)!important;
+  border:1px solid var(--ap-line)!important;
+  color:var(--ap-ink)!important;
+ }
+ .statcard strong{color:var(--ap-accent)!important}
+ .chartlegend,.vertical-plot{
+  background:var(--ap-surface-2)!important;
+  border:1px solid var(--ap-line)!important;
+  color:var(--ap-ink)!important;
+ }
+ .vertical-number,.vertical-label{color:var(--ap-ink)!important}
+ .detailCard,#syncDialog > div,#lookupOverlay > .lookup-card{
+  background:var(--ap-surface)!important;
+  color:var(--ap-ink)!important;
+  border:1px solid var(--ap-line-strong)!important;
+  border-radius:20px!important;
+ }
+ #lookupOverlay > .lookup-card{border-radius:0!important}
+ .lookup-card label,.lookup-card h3{color:var(--ap-ink)!important}
+ .lookup-card input,.lookup-card select{
+  background:var(--ap-surface-2)!important;
+  color:var(--ap-ink)!important;
+  border:1px solid var(--ap-line-strong)!important;
+ }
+ .lookup-close{
+  background:var(--ap-surface-2)!important;
+  color:var(--ap-ink)!important;
+  border:1px solid var(--ap-line-strong)!important;
+  border-radius:999px!important;
+ }
+ .lookup-result{
+  background:var(--ap-surface-2)!important;
+  color:var(--ap-ink)!important;
+  border-color:var(--ap-line-strong)!important;
+ }
+ #lookupOverlay .lookup-result .age-colored-heading{
+  background:var(--ap-accent-soft)!important;
+  color:var(--ap-accent)!important;
+  border-left-color:var(--ap-accent)!important;
+ }
+
+ /* --- 9. Sleek Floating Quick Nav (Minimal Glass Pill) --- */
+ .quick-nav{
+  flex-direction:row!important;
+  right:max(14px,env(safe-area-inset-right))!important;
+  bottom:calc(16px + env(safe-area-inset-bottom))!important;
+  gap:8px!important;
+ }
+ .quick-nav button{
+  min-width:auto!important;
+  height:42px!important;
+  padding:0 14px!important;
+  border-radius:999px!important;
+  border:1px solid var(--ap-line-strong)!important;
+  background:var(--ap-glass)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(180%)!important;
+  backdrop-filter:blur(18px) saturate(180%)!important;
+  color:var(--ap-ink)!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  box-shadow:0 6px 20px rgba(0,0,0,0.16)!important;
+ }
+ .quick-nav button#jumpToday{
+  background:var(--ap-accent)!important;
+  color:#fff!important;
+  border-color:var(--ap-accent)!important;
+ }
+ .quick-nav .nav-icon{
+  font-size:16px!important;
+  color:inherit!important;
+ }
+ #toast{
+  background:rgba(28,28,30,0.92)!important;
+  color:#fff!important;
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,0.14);
+  border-radius:999px!important;
+  padding:10px 18px!important;
+  font-weight:600;
+ }
+ .note,.smallhelp{color:var(--ap-muted)!important}
+}
+@media print{
+ #todayHero,#controlCard,#toolsDrawer,#iosInstallBanner,#pwaStatusBar,.ap-row-bar,.ap-week-actions{display:none!important}
+}
+</style>
 </head>
 <body>
-<header class="app-header"><div class="app-title"><h2>LỊCH CÔNG TÁC</h2></div><div class="month" id="month"></div><div id="pwaStatusBar" class="pwa-status-bar" aria-live="polite"></div></header>
-<div id="iosInstallBanner" class="ios-install-banner hidden" role="region" aria-label="Hướng dẫn cài ứng dụng trên iOS"><div><strong>📱 Dùng như ứng dụng ngoại tuyến trên iPhone/iPad:</strong> Chạm nút <strong>Chia sẻ (↑)</strong> ở thanh dưới Safari → chọn <strong>Thêm vào MH chính</strong> để mở toàn màn hình, giữ dữ liệu ổn định và dùng không cần mạng.</div><button type="button" id="iosInstallClose" aria-label="Ẩn hướng dẫn">Đã hiểu</button></div>
-<div class="toolbar month-nav"><button id="prev" type="button">◀ Tháng trước</button><button id="next" type="button">Tháng sau ▶</button></div>
-<div class="viewtabs"><button id="weekTab" class="active" type="button">🗓️ Lịch tuần</button><button id="monthTab" type="button">📅 Lịch tháng</button><button id="statsTab" type="button">📊 Thống kê</button><button id="reminderTab" type="button">🔔 Nhắc việc</button></div>
-<section id="weatherPanel" aria-label="Tra cứu thời tiết"><button type="button" id="weatherOpen">🌦️ Xem dự báo thời tiết</button><div id="weatherChooser" class="hidden"><label for="weatherProvince">Chọn tỉnh / thành phố</label><select id="weatherProvince"><option value="">-- Chọn tỉnh / thành phố --</option></select><label for="weatherCommune">Chọn xã / phường</label><select id="weatherCommune"><option value="">-- Chọn xã / phường --</option></select><div id="weatherStatus" class="smallhelp" aria-live="polite"></div><a id="weatherGoogle" href="https://www.google.com/search?q=th%E1%BB%9Di+ti%E1%BA%BFt+Vi%E1%BB%87t+Nam" target="_blank" rel="noopener noreferrer" style="display:block;background:#1767a7;color:white;text-align:center;padding:14px;border-radius:8px;font-size:17px;font-weight:bold;text-decoration:none">🌐 Xem thời tiết trên Google</a></div></section><div class="toolbar quick-day-actions"><button id="openConverter" type="button">🔄 Đổi ngày</button><button id="openAge" type="button">🐉 Tính tuổi</button><button id="todayDetails" type="button">📅 Chi tiết hôm nay</button><button id="rotateScreen" type="button">↔️ Xoay ngang</button></div><div id="dayDetailDialog" class="detailPanel hidden" role="dialog" aria-modal="true" aria-label="Chi tiết ngày"><div id="dayDetailCard" class="detailCard"></div></div><div class="toolbar official-actions" id="officialActions">
-<button type="button" id="officialToggle">👁️ Xem/xuất file</button><button type="button" id="syncOpen">🔗 Đồng bộ lịch</button>
-<button type="button" id="officialEdit" class="hidden">✏️ Chỉnh sửa bản in</button><button type="button" id="officialBack" class="hidden">⌂ Về trang đầu</button>
+<header class="app-header">
+ <div class="ap-head-top">
+  <div class="ap-brand">
+   <div class="ap-logo-badge" aria-hidden="true">LCT</div>
+   <div class="app-title"><h2>Lịch Công Tác</h2><span class="ap-pro-chip">PRO</span></div>
+  </div>
+  <div class="ap-head-actions">
+   <button type="button" id="themeToggle" class="ap-icon-btn" aria-label="Đổi giao diện Sáng / Tối" title="Giao diện Sáng / Tối">🌙</button>
+   <button type="button" id="toolsDrawerToggle" class="ap-icon-btn" aria-expanded="false" aria-controls="toolsDrawer">🧰 Tiện ích</button>
+  </div>
+ </div>
+ <div class="month" id="month"></div>
+ <div id="pwaStatusBar" class="pwa-status-bar" aria-live="polite"></div>
+</header>
+
+<div id="iosInstallBanner" class="ios-install-banner hidden" role="region" aria-label="Hướng dẫn cài ứng dụng trên iOS"><div><strong>📱 Cài ứng dụng lên iPhone/iPad:</strong> Chạm <strong>Chia sẻ (↑)</strong> trên Safari → chọn <strong>Thêm vào MH chính</strong> để dùng toàn màn hình và ngoại tuyến.</div><button type="button" id="iosInstallClose" aria-label="Ẩn hướng dẫn">Đã hiểu</button></div>
+
+<section id="todayHero" class="ap-hero" aria-label="Tóm tắt hôm nay">
+ <div class="ap-hero-grid">
+  <div class="ap-hero-box">
+   <div class="ap-hero-kicker">Hôm nay</div>
+   <div class="ap-hero-main" id="heroTodayCount">Đang tải lịch…</div>
+   <div class="ap-hero-sub" id="heroNextTask">Chạm “Về hiện tại” để nhập nhanh công việc.</div>
+  </div>
+  <div class="ap-hero-box">
+   <div class="ap-hero-kicker">Tiến độ tuần này</div>
+   <div class="ap-hero-main" id="heroWeekProgress">0 / 0 hoàn thành</div>
+   <div class="ap-progress-track"><div class="ap-progress-fill" id="heroProgressFill"></div></div>
+  </div>
+ </div>
+ <div class="ap-hero-quick">
+  <button type="button" id="quickOfficialBtn" class="ap-pill-btn primary">📄 Văn bản / Word</button>
+  <button type="button" id="quickPngBtn" class="ap-pill-btn">🖼️ Ảnh gửi Zalo</button>
+  <button type="button" id="quickIcsBtn" class="ap-pill-btn">📆 Lịch iPhone</button>
+ </div>
+</section>
+
+<div class="viewtabs" role="tablist" aria-label="Chế độ xem">
+ <button id="weekTab" class="active" type="button">Lịch tuần</button>
+ <button id="monthTab" type="button">Lịch tháng</button>
+ <button id="statsTab" type="button">Thống kê</button>
+ <button id="reminderTab" type="button">Nhắc việc</button>
+</div>
+
+<section id="toolsDrawer" class="ap-tools-drawer hidden" aria-label="Tiện ích và quản lý dữ liệu">
+ <div class="ap-tools-group">
+  <div class="ap-tools-label">Xuất &amp; chia sẻ chuyên nghiệp</div>
+  <div class="ap-tools-grid">
+   <button type="button" id="officialToggle">👁️ Xem / In Word &amp; PDF</button>
+   <button type="button" id="exportWeekPngBtn">🖼️ Xuất tuần thành ảnh PNG</button>
+   <button type="button" id="exportWeekIcsBtn">📆 Nạp tuần vào Lịch iPhone</button>
+  </div>
+ </div>
+ <div class="ap-tools-group">
+  <div class="ap-tools-label">Tra cứu &amp; hiển thị</div>
+  <div class="toolbar quick-day-actions">
+   <button id="openConverter" type="button">🔄 Đổi ngày</button>
+   <button id="openAge" type="button">🐉 Tính tuổi</button>
+   <button id="todayDetails" type="button">📅 Chi tiết hôm nay</button>
+   <button id="rotateScreen" type="button">↔️ Chữ lớn</button>
+  </div>
+  <section id="weatherPanel" aria-label="Tra cứu thời tiết">
+   <button type="button" id="weatherOpen"><span>🌦️ Tra cứu dự báo thời tiết</span><span>▾</span></button>
+   <div id="weatherChooser" class="hidden">
+    <label for="weatherProvince">Chọn tỉnh / thành phố</label>
+    <select id="weatherProvince"><option value="">-- Chọn tỉnh / thành phố --</option></select>
+    <label for="weatherCommune">Chọn xã / phường</label>
+    <select id="weatherCommune"><option value="">-- Chọn xã / phường --</option></select>
+    <div id="weatherStatus" class="smallhelp" aria-live="polite"></div>
+    <a id="weatherGoogle" href="https://www.google.com/search?q=th%E1%BB%9Di+ti%E1%BA%BFt+Vi%E1%BB%87t+Nam" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;padding:12px;border-radius:10px;font-weight:700;text-decoration:none">🌐 Xem thời tiết trên Google</a>
+   </div>
+  </section>
+ </div>
+ <div class="ap-tools-group">
+  <div class="ap-tools-label">Đồng bộ &amp; sao lưu dữ liệu</div>
+  <div class="ap-tools-grid">
+   <button type="button" id="syncOpen">🔗 Đồng bộ lịch</button>
+   <button id="backup" type="button">⬇ Sao lưu JSON</button>
+   <label for="restore">⬆ Khôi phục JSON</label>
+   <input id="restore" type="file" accept=".json,application/json" style="display:none">
+   <button id="save" type="button">✓ Kiểm tra lưu</button>
+  </div>
+ </div>
+</section>
+
+<div id="controlCard" class="ap-control-card">
+ <div class="toolbar month-nav">
+  <button id="prev" type="button">‹ Tháng trước</button>
+  <div id="viewingMonthLabel" class="ap-month-pill"></div>
+  <button id="next" type="button">Tháng sau ›</button>
+ </div>
+ <div class="ap-search-row">
+  <input id="search" type="search" placeholder="Tìm nội dung, chủ trì, địa điểm hoặc ngày…" aria-label="Tìm công việc">
+  <button id="runSearch" type="button">Tìm</button>
+ </div>
+ <div class="ap-filter-row" id="weekFilterBar">
+  <div class="ap-filter-pills" role="group" aria-label="Lọc công việc">
+   <button type="button" class="ap-filter-btn active" data-ap-filter="all">Tất cả</button>
+   <button type="button" class="ap-filter-btn" data-ap-filter="pending">Chưa xong</button>
+   <button type="button" class="ap-filter-btn" data-ap-filter="priority">Ưu tiên</button>
+  </div>
+  <span class="smallhelp" id="status">Tự động lưu trên thiết bị</span>
+ </div>
+</div>
+
+<div id="dayDetailDialog" class="detailPanel hidden" role="dialog" aria-modal="true" aria-label="Chi tiết ngày"><div id="dayDetailCard" class="detailCard"></div></div>
+
+<div class="toolbar official-actions" id="officialActions">
+<button type="button" id="officialEdit" class="hidden">✏️ Chỉnh sửa bản in</button><button type="button" id="officialBack" class="hidden">‹ Quay lại lịch</button>
 <button type="button" id="officialExport" class="hidden" tabindex="-1">Xuất file</button>
-<button type="button" id="officialShare" class="hidden">📲 Chia sẻ file</button>
+<button type="button" id="officialShare" class="hidden">📲 Xuất / Chia sẻ</button>
 <div id="officialExportMenu" class="official-menu hidden" role="group" aria-label="Chọn kỳ và loại file xuất">
 <label for="officialPeriod">Chọn kỳ lịch</label><select id="officialPeriod"><option value="week">Lịch tuần</option><option value="month">Lịch tháng</option></select>
 <div id="officialFormatChoices" class="official-menu-buttons"><button type="button" id="officialWord">📝 Xuất Word</button></div>
@@ -468,23 +1418,31 @@ textarea{min-height:56px}
 <div id="officialShareMenu" class="official-menu hidden" role="group" aria-label="Chọn kỳ lịch chia sẻ">
 <label for="officialSharePeriod">Chọn kỳ lịch để chia sẻ</label><select id="officialSharePeriod"><option value="week">Lịch tuần</option><option value="month">Lịch tháng</option></select>
 <div class="official-menu-buttons" id="shareFormatButtons">
-<button type="button" data-share-format="word">📝 Word</button>
+<button type="button" data-share-format="word">📝 Word (.docx)</button>
 <button type="button" data-share-format="pdf">🖨️ In / PDF</button>
+<button type="button" data-share-format="png">🖼️ Ảnh PNG</button>
+<button type="button" data-share-format="ics">📆 Lịch iPhone</button>
 <button type="button" data-share-format="json">🗂️ JSON</button>
 <button type="button" data-share-format="html">🌐 HTML</button>
 </div>
 <button type="button" id="officialShareNow" class="hidden">Chia sẻ</button>
-<p class="smallhelp">Chọn định dạng để mở bảng chia sẻ của điện thoại (Zalo, Facebook, Bluetooth, email, Lưu vào thiết bị… tùy ứng dụng có sẵn).</p>
+<p class="smallhelp">Chọn định dạng để mở bảng chia sẻ gốc của iPhone (Zalo, Lịch, Mail, Lưu vào Tệp…).</p>
 </div>
 </div>
+
 <input type="file" id="syncFile" accept=".json,.html,.htm,.docx,.pdf,application/json,text/html,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf" style="display:none">
-<div id="syncDialog" class="hidden" role="dialog" aria-modal="true" aria-label="Nhận lịch từ file" style="position:fixed;inset:0;background:#0009;z-index:10000;overflow:auto;padding:15px;box-sizing:border-box"><div style="max-width:780px;margin:3vh auto;background:white;color:#111;border-radius:12px;padding:18px;box-shadow:0 8px 32px #3335"><h3>📥 Nhận lịch công tác</h3><p id="syncDescription"></p><div id="syncReadOnly" style="max-height:55vh;overflow:auto;border:1px solid #ddd;padding:8px"></div><div class="toolbar" style="margin-top:12px"><button id="syncRead" type="button">👁️ Chỉ đọc</button><button id="syncApply" type="button">🔄 Đồng bộ vào lịch</button><button id="syncClose" type="button">Đóng</button></div><p class="smallhelp">Đồng bộ chỉ thay thế công việc trong đúng tuần/tháng của file. Các ngày khác không bị thay đổi. Hãy sao lưu JSON trước khi đồng bộ.</p></div></div>
+<div id="syncDialog" class="hidden" role="dialog" aria-modal="true" aria-label="Nhận lịch từ file" style="position:fixed;inset:0;background:#0009;z-index:10000;overflow:auto;padding:15px;box-sizing:border-box"><div style="max-width:780px;margin:3vh auto;background:white;color:#111;border-radius:16px;padding:18px;box-shadow:0 8px 32px #3335"><h3>📥 Nhận lịch công tác</h3><p id="syncDescription"></p><div id="syncReadOnly" style="max-height:55vh;overflow:auto;border:1px solid #ddd;padding:8px"></div><div class="toolbar" style="margin-top:12px"><button id="syncRead" type="button">👁️ Chỉ đọc</button><button id="syncApply" type="button">🔄 Đồng bộ vào lịch</button><button id="syncClose" type="button">Đóng</button></div><p class="smallhelp">Đồng bộ chỉ thay thế công việc trong đúng tuần/tháng của file. Các ngày khác không bị thay đổi. Hãy sao lưu JSON trước khi đồng bộ.</p></div></div>
 <div id="officialPreview" class="hidden"></div>
 <div id="officialPrintRoot" class="hidden"></div>
 <div id="monthView" class="hidden"><div class="status">Chạm vào ngày để xem hoặc bổ sung công việc. Mọi công việc tự đồng bộ với lịch tuần.</div><div id="monthGrid" class="monthgrid"></div><div id="monthEditor" class="monthform hidden"></div></div>
-<div id="statsView" class="stats hidden"><h3>📊 Thống kê công việc</h3><div class="toolbar"><button id="statsWeek">Theo tuần</button><button id="statsMonth">Theo tháng</button></div><div id="statSummary"></div><div id="statChart"></div><p class="smallhelp">Cuộc họp được nhận diện theo từ khóa: họp, hội nghị, giao ban, hội ý, sinh hoạt, họp mặt. Một cuộc họp cũng được tính trong tổng công việc.</p></div><div id="reminderView" class="hidden"><h3>🔔 Danh sách nhắc việc</h3><div class="toolbar"><button id="enableNotify">Bật thông báo</button><button id="testReminder">Thử chuông / rung</button></div><p class="smallhelp">Nhắc việc hoạt động khi đang mở ứng dụng. Trên iOS và trình duyệt web, hệ thống sẽ tự kiểm tra việc sắp đến hạn hoặc quá hạn mỗi khi bạn mở lại lịch.</p><div id="reminderList"></div></div><div class="toolbar"><input id="search" type="search" placeholder="Tìm nội dung hoặc ngày/tháng/năm…" aria-label="Tìm công việc"><button id="runSearch" type="button">🔎 Tìm kiếm</button><button id="backup" type="button">⬇ Sao lưu JSON</button><label for="restore">⬆ Khôi phục JSON</label><input id="restore" type="file" accept=".json,application/json"><button id="save" type="button">Lưu</button></div>
-<div class="status" id="status">Dữ liệu tự động lưu trên thiết bị khi nhập.</div><div id="results" class="hidden"></div><div id="weeks"></div><div id="lookupOverlay" class="lookup-overlay hidden"><div class="lookup-card"><button type="button" id="closeLookup" class="lookup-close">✕ Đóng</button><h3 id="lookupTitle"></h3><div id="lookupBody"></div></div></div>
-<div class="quick-nav" id="quickNav"><button type="button" id="jumpToday" aria-label="Về hiện tại" title="Về hiện tại"><span class="nav-icon">↓</span><span>Về hiện tại</span></button><button type="button" id="jumpTop" aria-label="Lên đầu trang" title="Lên đầu trang"><span class="nav-icon">↑</span><span>Lên đầu trang</span></button></div><p class="note">Vuốt ngang ở vùng lịch để chuyển tháng. Nên sao lưu định kỳ: dữ liệu trên trình duyệt có thể mất nếu xóa dữ liệu ứng dụng.</p><div id="toast" role="status"></div>
+<div id="statsView" class="stats hidden"><h3>📊 Thống kê công việc</h3><div class="toolbar"><button id="statsWeek">Theo tuần</button><button id="statsMonth">Theo tháng</button></div><div id="statSummary"></div><div id="statChart"></div><p class="smallhelp">Cuộc họp được nhận diện theo từ khóa: họp, hội nghị, giao ban, hội ý, sinh hoạt, họp mặt. Một cuộc họp cũng được tính trong tổng công việc.</p></div>
+<div id="reminderView" class="hidden"><h3>🔔 Danh sách nhắc việc</h3><div class="toolbar"><button id="enableNotify">Bật thông báo</button><button id="testReminder">Thử chuông / rung</button></div><p class="smallhelp">Nhắc việc hoạt động khi đang mở ứng dụng. Để máy báo chuông ngay cả khi khóa màn hình iPhone, hãy bấm nút <strong>📆 Lịch iPhone</strong> tại từng công việc hoặc trên thẻ Hôm nay.</p><div id="reminderList"></div></div>
+<div id="results" class="hidden"></div>
+<div id="weeks"></div>
+<div id="lookupOverlay" class="lookup-overlay hidden"><div class="lookup-card"><button type="button" id="closeLookup" class="lookup-close">✕ Đóng</button><h3 id="lookupTitle"></h3><div id="lookupBody"></div></div></div>
+<div class="quick-nav" id="quickNav"><button type="button" id="jumpToday" aria-label="Về hôm nay" title="Về hôm nay"><span class="nav-icon">↓</span><span>Hôm nay</span></button><button type="button" id="jumpTop" aria-label="Lên đầu trang" title="Lên đầu trang"><span class="nav-icon">↑</span><span>Đầu trang</span></button></div>
+<p class="note">Vuốt ngang vùng lịch để đổi tháng · Mở 🧰 Tiện ích để sao lưu định kỳ vào iCloud.</p>
+<div id="toast" role="status"></div>
 <script>
 'use strict';
 const colors=['#fff1b8','#d8f3dc','#d9ecff','#ffe0d2','#eee1ff','#d8f5f5'];
@@ -543,15 +1501,15 @@ function backup(){let data={format:'lich-cong-tac',version:3,createdAt:new Date(
 document.getElementById('backup').onclick=backup;
 document.getElementById('restore').addEventListener('change',async e=>{let f=e.target.files?.[0];if(!f)return;try{if(f.size>10*1024*1024)throw Error('File quá lớn (trên 10 MB).');let obj=JSON.parse(await f.text());if(obj.format!=='lich-cong-tac'||!obj.days||typeof obj.days!=='object'||Array.isArray(obj.days))throw Error('File không đúng định dạng sao lưu.');let entries=Object.entries(obj.days);if(entries.length>10000)throw Error('Quá nhiều ngày.');let clean=[];for(let [k,rows] of entries){if(!legacyPattern.test(k)||!parseKey(k)||!Array.isArray(rows))throw Error('Dữ liệu ngày không hợp lệ.');clean.push([k,safeRows(rows)])}if(!clean.length)throw Error('Bản sao lưu không có ngày công việc; không nhập để tránh nhầm lẫn.');let existing=allKeys().filter(k=>getData(k).some(r=>r.some(v=>v.trim())));if(!confirm(`File sao lưu có ${clean.length} ngày; lịch hiện tại có ${existing.length} ngày có dữ liệu.\n\nHãy sao lưu lịch hiện tại trước nếu có dữ liệu quan trọng.\n\nĐồng ý nhập? Ngày trùng sẽ bị ghi đè, ngày khác giữ nguyên.`))return;for(let [k,rows] of clean){if(!setData(k,rows))throw Error('Không thể lưu hết dữ liệu.')}if(Array.isArray(obj.reminders)){for(let x of obj.reminders){if(x&&parseKey(x.date)&&Number.isInteger(x.row)&&x.row>=0&&x.row<300&&Number.isInteger(x.days)&&x.days>=0&&x.days<=365&&['bell','vibrate','both','silent'].includes(x.mode))saveReminder(x.date,x.row,x.days,x.mode)}}render();if(view==='month'){weeksEl.classList.add('hidden');renderMonth()}toast(`Đã khôi phục ${clean.length} ngày.`)}catch(err){alert('Không thể khôi phục: '+err.message)}finally{e.target.value=''}});
 document.getElementById('save').onclick=()=>toast('Dữ liệu đã được tự động lưu khi bạn nhập.');
-weeksEl.addEventListener('touchstart',e=>{const week=e.target.closest('.week');if(!week||e.target.closest('button')){touchX=null;touchWeek=null;return}touchWeek=week;touchX=e.changedTouches[0].screenX;touchY=e.changedTouches[0].screenY},{passive:true});weeksEl.addEventListener('touchend',e=>{if(touchX===null||!touchWeek)return;let dx=e.changedTouches[0].screenX-touchX,dy=e.changedTouches[0].screenY-touchY,week=touchWeek;touchX=null;touchY=null;touchWeek=null;if(Math.abs(dx)<=85||Math.abs(dx)<=Math.abs(dy)*1.5)return;let maxScroll=Math.max(0,week.scrollWidth-week.clientWidth),atStart=week.scrollLeft<=8,atEnd=week.scrollLeft>=maxScroll-8;if((dx<0&&atEnd)||(dx>0&&atStart))changeMonth(dx<0?1:-1)},{passive:true});
+weeksEl.addEventListener('touchstart',e=>{const week=e.target.closest('.week-scroll')||e.target.closest('.week');if(!week||e.target.closest('button')){touchX=null;touchWeek=null;return}touchWeek=week;touchX=e.changedTouches[0].screenX;touchY=e.changedTouches[0].screenY},{passive:true});weeksEl.addEventListener('touchend',e=>{if(touchX===null||!touchWeek)return;let dx=e.changedTouches[0].screenX-touchX,dy=e.changedTouches[0].screenY-touchY,week=touchWeek;touchX=null;touchY=null;touchWeek=null;if(Math.abs(dx)<=85||Math.abs(dx)<=Math.abs(dy)*1.5)return;let maxScroll=Math.max(0,week.scrollWidth-week.clientWidth),atStart=week.scrollLeft<=8,atEnd=week.scrollLeft>=maxScroll-8;if((dx<0&&atEnd)||(dx>0&&atStart))changeMonth(dx<0?1:-1)},{passive:true});
 let monthTouchX=null,monthTouchY=null;const monthViewSurface=document.getElementById('monthView');monthViewSurface.addEventListener('touchstart',e=>{if(!e.target.closest('#monthGrid,#holidayPanel')){monthTouchX=null;monthTouchY=null;return}monthTouchX=e.changedTouches[0].screenX;monthTouchY=e.changedTouches[0].screenY},{passive:true});monthViewSurface.addEventListener('touchend',e=>{if(monthTouchX===null)return;let dx=e.changedTouches[0].screenX-monthTouchX,dy=e.changedTouches[0].screenY-monthTouchY;monthTouchX=null;monthTouchY=null;if(Math.abs(dx)>85&&Math.abs(dx)>Math.abs(dy)*1.5)changeMonth(dx<0?1:-1)},{passive:true});
 
 // Nhắc việc được lưu riêng theo ngày và số thứ tự dòng, sao lưu cùng JSON.
 const remPrefix='lichct_rem_';
 function getReminder(k,i){try{return JSON.parse(localStorage.getItem(remPrefix+k+'_'+i)||'null')}catch(e){return null}}
 function saveReminder(k,i,days,mode){localStorage.setItem(remPrefix+k+'_'+i,JSON.stringify({date:k,row:i,days,mode}));}
-function deleteReminder(k,i){localStorage.removeItem(remPrefix+k+'_'+i)}
-function shiftReminders(k,removed){for(let i=removed;i<300;i++){let next=getReminder(k,i+1);if(next)saveReminder(k,i,next.days,next.mode);else deleteReminder(k,i)}}
+function deleteReminder(k,i){localStorage.removeItem(remPrefix+k+'_'+i);try{let m=JSON.parse(localStorage.getItem('lichct_task_meta_v1_'+k)||'[]');if(Array.isArray(m)&&i<m.length){m.length=i;localStorage.setItem('lichct_task_meta_v1_'+k,JSON.stringify(m));}}catch(_){}}
+function shiftReminders(k,removed){for(let i=removed;i<300;i++){let next=getReminder(k,i+1);if(next)saveReminder(k,i,next.days,next.mode);else localStorage.removeItem(remPrefix+k+'_'+i)}try{let m=JSON.parse(localStorage.getItem('lichct_task_meta_v1_'+k)||'[]');if(Array.isArray(m)&&removed<m.length){m.splice(removed,1);localStorage.setItem('lichct_task_meta_v1_'+k,JSON.stringify(m));}}catch(_){}}
 function allReminders(){let out=[];for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k?.startsWith(remPrefix)){try{let x=JSON.parse(localStorage.getItem(k));if(x&&parseKey(x.date)&&Number.isInteger(x.row))out.push(x)}catch(e){}}}return out.sort((a,b)=>a.date.localeCompare(b.date))}
 function openReminderEditor(k,i,parent){parent.querySelector('.remindbox')?.remove();let old=getReminder(k,i),box=node('div',undefined,'remindbox');box.append(node('strong','🔔 Nhắc công việc – hạn '+k.split('-').reverse().join('/')));let label=node('label','Nhắc trước hạn bao nhiêu ngày? '),days=document.createElement('input');days.type='number';days.min=0;days.max=365;days.value=old?.days??1;days.style.width='90px';label.append(days);box.append(label);let modeLabel=node('label','Hình thức nhắc: '),select=document.createElement('select');[['both','Chuông và rung'],['bell','Chuông'],['vibrate','Rung'],['silent','Chỉ hiện thông báo']].forEach(([v,t])=>{let o=node('option',t);o.value=v;select.append(o)});select.value=old?.mode||'both';modeLabel.append(select);box.append(modeLabel);box.append(node('p','Ngày ghi công việc là ngày đến hạn. Khi mở lịch, hệ thống kiểm tra các việc đến kỳ nhắc và việc quá hạn.','smallhelp'));let save=node('button','Lưu nhắc việc');save.onclick=()=>{let n=Number(days.value);if(!Number.isInteger(n)||n<0||n>365){alert('Nhập số ngày từ 0 đến 365.');return}try{saveReminder(k,i,n,select.value);toast('Đã lưu nhắc việc');box.remove();if(view==='month')openMonthDay(k);if(view==='week')renderKeep(k)}catch(e){alert('Không lưu được nhắc việc')}};let remove=node('button','Tắt nhắc việc');remove.onclick=()=>{deleteReminder(k,i);box.remove();toast('Đã tắt nhắc việc');if(view==='week')renderKeep(k)};let close=node('button','Đóng');close.onclick=()=>box.remove();box.append(save,remove,close);parent.append(box)}
 const meetingPattern=/họp|hội nghị|giao ban|hội ý|sinh hoạt|họp mặt/i;
@@ -1228,10 +2186,22 @@ document.querySelectorAll('[data-share-format]').forEach(btn=>btn.addEventListen
   await shareFileBlob(jsonShareBlob(),'Du_lieu_lich_cong_tac_'+key(new Date())+'.json','application/json','Dữ liệu lịch công tác');
   return;
  }
+ if(format==='png'){
+  shareMenu.classList.add('hidden');
+  if(window.__apExportWeekPng){await window.__apExportWeekPng(range(type).start,type);}
+  return;
+ }
+ if(format==='ics'){
+  shareMenu.classList.add('hidden');
+  if(window.__apExportRangeIcs){const r=range(type);await window.__apExportRangeIcs(r.start,r.end,type);}
+  return;
+ }
  if(format==='html'){
   await shareFileBlob(shareHtml(type),base+'.html','text/html','Lịch công tác');
  }
 }));
+window.__apShareBlob=shareFileBlob;
+window.__apCurrentRange=range;
 // Nhận lịch: JSON, HTML, DOCX có dữ liệu đồng bộ nhúng; PDF chỉ xem.
 const syncInput=document.getElementById('syncFile'),syncDialog=document.getElementById('syncDialog');
 const syncDescription=document.getElementById('syncDescription'),syncReadOnly=document.getElementById('syncReadOnly');
@@ -1418,6 +2388,666 @@ window.addEventListener('beforeprint',()=>{if(document.body.classList.contains('
    }).catch(()=>{});
   });
  }
+})();
+</script>
+<script id="apple-pro-features">
+(function(){
+ 'use strict';
+ const META_PREFIX='lichct_task_meta_v1_';
+ const THEME_KEY='lichct_ap_theme_v1';
+ const WEEK_ACCENTS=['#0071e3','#34c759','#af52de','#ff9500','#00c7be','#ff3b30'];
+ let activeFilter='all';
+
+ // 1. Dark / Light Theme (Apple Natural Titanium / Space Black Titanium)
+ const themeBtn=document.getElementById('themeToggle');
+ const metaTheme=document.getElementById('metaThemeColor');
+ const metaStatus=document.getElementById('metaStatusBar');
+ function applyTheme(mode){
+  const dark=(mode==='dark');
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  if(themeBtn){
+   themeBtn.textContent=dark?'☀️':'🌙';
+   themeBtn.title=dark?'Chuyển giao diện Sáng (Natural Titanium)':'Chuyển giao diện Tối (Space Black Titanium)';
+  }
+  if(metaTheme)metaTheme.setAttribute('content',dark?'#000000':'#f5f5f7');
+  if(metaStatus)metaStatus.setAttribute('content',dark?'black-translucent':'default');
+  try{localStorage.setItem(THEME_KEY,dark?'dark':'light');}catch(_){}
+ }
+ (function initTheme(){
+  let saved='';
+  try{saved=localStorage.getItem(THEME_KEY)||'';}catch(_){}
+  if(!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) saved='dark';
+  applyTheme(saved||'light');
+ })();
+ if(themeBtn){
+  themeBtn.addEventListener('click',()=>{
+   const cur=document.documentElement.getAttribute('data-theme');
+   applyTheme(cur==='dark'?'light':'dark');
+  });
+ }
+
+ // 2. Collapsible Tools Drawer & Quick Action wiring
+ const drawer=document.getElementById('toolsDrawer');
+ const drawerBtn=document.getElementById('toolsDrawerToggle');
+ function setDrawer(open){
+  if(!drawer||!drawerBtn)return;
+  drawer.classList.toggle('hidden',!open);
+  drawerBtn.classList.toggle('active',open);
+  drawerBtn.setAttribute('aria-expanded',String(open));
+ }
+ if(drawerBtn){
+  drawerBtn.addEventListener('click',()=>setDrawer(drawer.classList.contains('hidden')));
+ }
+ // Close drawer automatically when triggering actions inside it
+ ['officialToggle','openConverter','openAge','todayDetails','syncOpen','exportWeekPngBtn','exportWeekIcsBtn'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.addEventListener('click',()=>setDrawer(false));
+ });
+ const quickOfficial=document.getElementById('quickOfficialBtn');
+ if(quickOfficial)quickOfficial.addEventListener('click',()=>document.getElementById('officialToggle')?.click());
+
+ // 3. Task Metadata (Done + Priority) stored separately without breaking 5-col data
+ function getTaskMeta(k){
+  try{
+   const v=JSON.parse(localStorage.getItem(META_PREFIX+k)||'[]');
+   return Array.isArray(v)?v:[];
+  }catch(_){return [];}
+ }
+ function setTaskMeta(k,arr){
+  try{localStorage.setItem(META_PREFIX+k,JSON.stringify(arr));}catch(_){}
+ }
+ function getItemMeta(k,i){
+  const m=getTaskMeta(k)[i];
+  return {done:Boolean(m&&m.done),prio:(m&&(m.prio==='high'||m.prio==='urgent'))?m.prio:''};
+ }
+ function updateItemMeta(k,i,patch){
+  const arr=getTaskMeta(k);
+  while(arr.length<=i)arr.push({done:false,prio:''});
+  arr[i]={...getItemMeta(k,i),...patch};
+  setTaskMeta(k,arr);
+  updateHeroSummary();
+ }
+
+ // 4. Viewing Month Indicator + Today Hero Dashboard
+ function updateViewingMonth(){
+  const lbl=document.getElementById('viewingMonthLabel');
+  if(lbl)lbl.textContent=`Tháng ${pad(current.getMonth()+1)} / ${current.getFullYear()}`;
+ }
+ function updateHeroSummary(){
+  const todayStr=key(new Date());
+  const todayRows=getData(todayStr);
+  const activeToday=[];
+  todayRows.forEach((r,i)=>{
+   if(r.some(v=>v.trim()))activeToday.push({r,i,meta:getItemMeta(todayStr,i)});
+  });
+  const countEl=document.getElementById('heroTodayCount');
+  const nextEl=document.getElementById('heroNextTask');
+  if(countEl){
+   if(!activeToday.length){
+    countEl.textContent='Chưa có lịch hôm nay';
+    if(nextEl)nextEl.textContent='Trống lịch · Chạm “Hôm nay” để thêm việc mới.';
+   }else{
+    const doneToday=activeToday.filter(x=>x.meta.done).length;
+    countEl.textContent=`${activeToday.length} công việc (${doneToday} xong)`;
+    const pending=activeToday.find(x=>!x.meta.done)||activeToday[0];
+    const prefixTime=pending.r[0]?`${pending.r[0]} · `:'';
+    if(nextEl)nextEl.textContent=(pending.meta.done?'✓ ':'• ')+prefixTime+(pending.r[1]||'Chưa nhập nội dung');
+   }
+  }
+  // Current week progress
+  const wkStart=monday(new Date());
+  let wTotal=0,wDone=0;
+  for(let d=0;d<7;d++){
+   const dt=new Date(wkStart);dt.setDate(dt.getDate()+d);
+   const dk=key(dt);
+   const rows=getData(dk);
+   rows.forEach((r,i)=>{
+    if(!r.some(v=>v.trim()))return;
+    wTotal++;
+    if(getItemMeta(dk,i).done)wDone++;
+   });
+  }
+  const progEl=document.getElementById('heroWeekProgress');
+  const fillEl=document.getElementById('heroProgressFill');
+  if(progEl)progEl.textContent=wTotal?`${wDone} / ${wTotal} hoàn thành (${Math.round(wDone/wTotal*100)}%)`:'Chưa có công việc tuần này';
+  if(fillEl)fillEl.style.width=(wTotal?Math.round(wDone/wTotal*100):0)+'%';
+ }
+
+ // 5. iOS Native Calendar (.ics RFC 5545) Exporter — Real Lock-Screen Alerts on iPhone!
+ function icsEscape(s){
+  return String(s||'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
+ }
+ function parseTimeRange(str){
+  const s=String(str||'').trim();
+  const matches=[...s.matchAll(/\b([01]?\d|2[0-3])\s*(?:[:hHgG])\s*([0-5]\d)?\b/g)];
+  if(!matches.length)return {sh:8,sm:0,eh:9,em:0};
+  const sh=Number(matches[0][1]), sm=Number(matches[0][2]||0);
+  let eh=sh+1, em=sm;
+  if(matches.length>=2){
+   const h2=Number(matches[1][1]), m2=Number(matches[1][2]||0);
+   if(h2>sh || (h2===sh && m2>sm)){eh=h2;em=m2;}
+  }
+  if(eh>=24){eh=23;em=59;}
+  return {sh,sm,eh,em};
+ }
+ function toIcsLocal(dateObj,h,m){
+  return `${dateObj.getFullYear()}${pad(dateObj.getMonth()+1)}${pad(dateObj.getDate())}T${pad(h)}${pad(m)}00`;
+ }
+ function buildIcsEvents(items){
+  const now=new Date();
+  const stamp=`${now.getUTCFullYear()}${pad(now.getUTCMonth()+1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}${pad(now.getUTCSeconds())}Z`;
+  const lines=[
+   'BEGIN:VCALENDAR',
+   'VERSION:2.0',
+   'PRODID:-//Lich Cong Tac Pro//iOS PWA//VI',
+   'CALSCALE:GREGORIAN',
+   'METHOD:PUBLISH',
+   'X-WR-CALNAME:Lịch Công Tác',
+   'X-WR-TIMEZONE:Asia/Ho_Chi_Minh'
+  ];
+  items.forEach((item,idx)=>{
+   const d=parseKey(item.k);
+   if(!d)return;
+   const t=parseTimeRange(item.row[0]);
+   const descParts=[];
+   if(item.row[0])descParts.push('Thời gian: '+item.row[0]);
+   if(item.row[2])descParts.push('Chủ trì: '+item.row[2]);
+   if(item.row[4])descParts.push('Thành phần: '+item.row[4]);
+   const uid=`lct-${item.k}-${item.ri}-${idx}@lichcongtac.pro`;
+   lines.push(
+    'BEGIN:VEVENT',
+    'UID:'+uid,
+    'DTSTAMP:'+stamp,
+    'DTSTART;TZID=Asia/Ho_Chi_Minh:'+toIcsLocal(d,t.sh,t.sm),
+    'DTEND;TZID=Asia/Ho_Chi_Minh:'+toIcsLocal(d,t.eh,t.em),
+    'SUMMARY:'+icsEscape(item.row[1]||'Lịch công tác'),
+    ...(item.row[3]?['LOCATION:'+icsEscape(item.row[3])]:[]),
+    ...(descParts.length?['DESCRIPTION:'+icsEscape(descParts.join('\n'))]:[]),
+    'BEGIN:VALARM',
+    'TRIGGER:-PT30M',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:Nhắc lịch công tác (trước 30 phút)',
+    'END:VALARM',
+    'END:VEVENT'
+   );
+  });
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n');
+ }
+ async function exportSingleTaskIcs(k,ri){
+  const rows=getData(k);
+  const row=rows[ri];
+  if(!row||!row.some(v=>v.trim())){toast('Hãy nhập nội dung công việc trước khi thêm vào Lịch iPhone.');return;}
+  const ics=buildIcsEvents([{k,ri,row}]);
+  const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});
+  const name=`Lich_${k}_${ri+1}.ics`;
+  if(window.__apShareBlob){await window.__apShareBlob(blob,name,'text/calendar','Thêm vào Lịch iPhone');}
+  else{
+   const url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+  }
+  toast('Đã tạo file Lịch (.ics). Chạm Mở bằng Lịch iPhone để bật nhắc chuông khóa màn hình.');
+ }
+ async function exportRangeIcs(startDate,endDate,labelType='week'){
+  const items=[];
+  for(let d=new Date(startDate);d<=endDate;d.setDate(d.getDate()+1)){
+   const dk=key(d);
+   getData(dk).forEach((row,ri)=>{
+    if(row.some(v=>v.trim()))items.push({k:dk,ri,row});
+   });
+  }
+  if(!items.length){toast('Kỳ này chưa có công việc nào để xuất sang Lịch iPhone.');return;}
+  const ics=buildIcsEvents(items);
+  const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});
+  const name=`Lich_cong_tac_${labelType==='month'?'thang':'tuan'}_${key(startDate)}.ics`;
+  if(window.__apShareBlob){await window.__apShareBlob(blob,name,'text/calendar','Lịch công tác (.ics)');}
+  toast(`Đã xuất ${items.length} sự kiện sang file Lịch iPhone (.ics).`);
+ }
+ window.__apExportRangeIcs=exportRangeIcs;
+
+ // 6. Copy Week to Next Week
+ function copyWeekToNext(weekStartDate){
+  let sourceCount=0;
+  const payloads=[];
+  for(let i=0;i<7;i++){
+   const src=new Date(weekStartDate);src.setDate(src.getDate()+i);
+   const dst=new Date(weekStartDate);dst.setDate(dst.getDate()+i+7);
+   const srcRows=getData(key(src)).filter(r=>r.some(v=>v.trim()));
+   if(srcRows.length){
+    sourceCount+=srcRows.length;
+    payloads.push({dstKey:key(dst),rows:srcRows});
+   }
+  }
+  if(!sourceCount){toast('Tuần này chưa có công việc nào để sao chép.');return;}
+  const nextStart=new Date(weekStartDate);nextStart.setDate(nextStart.getDate()+7);
+  const nextEnd=new Date(nextStart);nextEnd.setDate(nextEnd.getDate()+6);
+  const fmtD=d=>`${pad(d.getDate())}/${pad(d.getMonth()+1)}`;
+  if(!confirm(`Sao chép ${sourceCount} công việc sang tuần tiếp theo (${fmtD(nextStart)} – ${fmtD(nextEnd)})?\n\nCông việc mới sẽ được nối thêm vào tuần sau, không xóa dữ liệu đang có.`))return;
+  payloads.forEach(({dstKey,rows})=>{
+   const existing=getData(dstKey).filter(r=>r.some(v=>v.trim()));
+   setData(dstKey,existing.concat(rows.map(r=>[...r])));
+  });
+  render();
+  toast(`Đã sao chép ${sourceCount} công việc sang tuần ${fmtD(nextStart)} – ${fmtD(nextEnd)}.`);
+ }
+
+ // 7. High-DPI Offline PNG Schedule Exporter (for Zalo / iOS Photos)
+ function wrapCanvasLines(ctx,text,maxW){
+  const raw=String(text||'').split(/\r?\n/);
+  const out=[];
+  for(const para of raw){
+   if(!para.trim()){out.push('');continue;}
+   const words=para.split(/\s+/);
+   let line='';
+   for(const w of words){
+    const test=line?line+' '+w:w;
+    if(ctx.measureText(test).width<=maxW){line=test;}
+    else{
+     if(line)out.push(line);
+     if(ctx.measureText(w).width>maxW){
+      let chunk='';
+      for(const ch of w){
+       if(ctx.measureText(chunk+ch).width>maxW){out.push(chunk);chunk=ch;}
+       else chunk+=ch;
+      }
+      line=chunk;
+     }else line=w;
+    }
+   }
+   if(line)out.push(line);
+  }
+  return out.length?out:[''];
+ }
+ async function exportWeekToPng(startDate,type='week'){
+  const start=new Date(startDate);
+  const end=new Date(start);
+  if(type==='month'){end.setMonth(end.getMonth()+1);end.setDate(0);}
+  else{end.setDate(end.getDate()+6);}
+  const dayNames=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+  const fmtShort=d=>`${pad(d.getDate())}/${pad(d.getMonth()+1)}`;
+  const fmtFull=d=>`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
+
+  // Collect rows
+  const rowsData=[];
+  for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
+   const dk=key(d);
+   const list=getData(dk).map((r,i)=>({r,i,meta:getItemMeta(dk,i)})).filter(x=>x.r.some(v=>v.trim()));
+   if(!list.length){
+    rowsData.push({dayLabel:dayNames[d.getDay()],dateLabel:fmtShort(d),lunarLabel:lunar(d),empty:true,r:['','—','','',''],meta:{done:false,prio:''},firstOfDay:true,dayCount:1});
+   }else{
+    list.forEach((x,idx)=>{
+     rowsData.push({dayLabel:dayNames[d.getDay()],dateLabel:fmtShort(d),lunarLabel:lunar(d),empty:false,r:x.r,meta:x.meta,firstOfDay:idx===0,dayCount:list.length});
+    });
+   }
+  }
+
+  // Measure layout at crisp 1440px logical width
+  const W=1440, padX=48, padTop=44, headerH=146, tableHeadH=52, footH=62;
+  const colW=[175,130,455,180,220,184]; // sum = 1344 = W - 2*padX
+  const fontBody='500 22px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
+  const fontBold='700 22px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
+  const mCanvas=document.createElement('canvas');
+  const mCtx=mCanvas.getContext('2d');
+  const lineH=31, cellPadY=16, cellPadX=14;
+
+  const measured=rowsData.map(item=>{
+   mCtx.font=fontBody;
+   const cTime=wrapCanvasLines(mCtx,item.r[0],colW[1]-cellPadX*2);
+   const prioTag=item.meta.prio==='urgent'?'[KHẨN] ':item.meta.prio==='high'?'[QUAN TRỌNG] ':'';
+   const doneTag=item.meta.done?'✓ ':'';
+   const cCont=wrapCanvasLines(mCtx,doneTag+prioTag+item.r[1],colW[2]-cellPadX*2);
+   const cHost=wrapCanvasLines(mCtx,item.r[2],colW[3]-cellPadX*2);
+   const cPart=wrapCanvasLines(mCtx,item.r[4],colW[4]-cellPadX*2);
+   const cLoc=wrapCanvasLines(mCtx,item.r[3],colW[5]-cellPadX*2);
+   const maxLines=Math.max(item.firstOfDay?2:1,cTime.length,cCont.length,cHost.length,cPart.length,cLoc.length);
+   const h=Math.max(item.empty?56:68,maxLines*lineH+cellPadY*2);
+   return {...item,lines:[cTime,cCont,cHost,cPart,cLoc],h};
+  });
+
+  const bodyH=measured.reduce((s,x)=>s+x.h,0);
+  const totalH=padTop+headerH+24+tableHeadH+bodyH+footH;
+
+  const canvas=document.createElement('canvas');
+  canvas.width=W;canvas.height=totalH;
+  const ctx=canvas.getContext('2d');
+
+  // Canvas Background
+  ctx.fillStyle='#f5f5f7';
+  ctx.fillRect(0,0,W,totalH);
+
+  // Sleek Apple Pro Dark Titanium Header Card
+  function roundRect(x,y,w,h,r){
+   ctx.beginPath();
+   ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+   ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+  }
+  const hg=ctx.createLinearGradient(padX,padTop,W-padX,padTop+headerH);
+  hg.addColorStop(0,'#0b1220');hg.addColorStop(0.55,'#152542');hg.addColorStop(1,'#005ec4');
+  roundRect(padX,padTop,W-padX*2,headerH,24);
+  ctx.fillStyle=hg;ctx.fill();
+
+  // Header Badge + Title
+  ctx.fillStyle='#ffffff';
+  ctx.font='800 38px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
+  ctx.textBaseline='top';
+  ctx.fillText(type==='month'?`LỊCH CÔNG TÁC THÁNG ${pad(start.getMonth()+1)}/${start.getFullYear()}`:'LỊCH CÔNG TÁC TUẦN',padX+34,padTop+28);
+  ctx.fillStyle='rgba(255,255,255,0.86)';
+  ctx.font='600 23px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
+  ctx.fillText(`Từ ngày ${fmtFull(start)} đến ngày ${fmtFull(end)}`,padX+34,padTop+84);
+
+  // Subtle right PRO pill
+  roundRect(W-padX-164,padTop+44,128,48,24);
+  ctx.fillStyle='rgba(255,255,255,0.16)';ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,0.35)';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.fillStyle='#ffffff';
+  ctx.font='700 20px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
+  ctx.textAlign='center';
+  ctx.fillText('LCT PRO',W-padX-100,padTop+56);
+  ctx.textAlign='left';
+
+  // Schedule Table Container
+  const tblY=padTop+headerH+24;
+  const tblW=W-padX*2;
+  const tblH=tableHeadH+bodyH;
+  roundRect(padX,tblY,tblW,tblH,20);
+  ctx.fillStyle='#ffffff';ctx.fill();
+  ctx.save();
+  ctx.clip();
+
+  // Table Head
+  ctx.fillStyle='#eef2f7';
+  ctx.fillRect(padX,tblY,tblW,tableHeadH);
+  const heads=['NGÀY / THỨ','GIỜ','NỘI DUNG CÔNG VIỆC','CHỦ TRÌ','THÀNH PHẦN','ĐỊA ĐIỂM'];
+  let cx=padX;
+  ctx.fillStyle='#48556a';
+  ctx.font='700 18px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
+  ctx.textBaseline='middle';
+  heads.forEach((h,i)=>{
+   ctx.fillText(h,cx+cellPadX,tblY+tableHeadH/2);
+   cx+=colW[i];
+  });
+
+  // Table Rows
+  let curY=tblY+tableHeadH;
+  measured.forEach((item,idx)=>{
+   // Row tint for priority or empty
+   if(item.meta.prio==='urgent'){ctx.fillStyle='#fff2f2';ctx.fillRect(padX+colW[0],curY,tblW-colW[0],item.h);}
+   else if(item.meta.prio==='high'){ctx.fillStyle='#fff9eb';ctx.fillRect(padX+colW[0],curY,tblW-colW[0],item.h);}
+   else if(item.empty){ctx.fillStyle='#fafafa';ctx.fillRect(padX,curY,tblW,item.h);}
+
+   // Top hairline divider
+   ctx.strokeStyle=item.firstOfDay?'#d1d5db':'#eceef2';
+   ctx.lineWidth=item.firstOfDay?1.5:1;
+   ctx.beginPath();
+   ctx.moveTo(item.firstOfDay?padX:padX+colW[0],curY);
+   ctx.lineTo(padX+tblW,curY);
+   ctx.stroke();
+
+   // Day cell (only on first row of day)
+   if(item.firstOfDay){
+    ctx.textBaseline='top';
+    ctx.fillStyle='#1d1d1f';
+    ctx.font=fontBold;
+    ctx.fillText(item.dayLabel,padX+cellPadX,curY+14);
+    ctx.fillStyle='#0071e3';
+    ctx.font='700 20px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
+    ctx.fillText(item.dateLabel,padX+cellPadX,curY+44);
+    ctx.fillStyle='#86868b';
+    ctx.font='500 16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
+    ctx.fillText('Âm '+item.lunarLabel,padX+cellPadX+64,curY+47);
+   }
+
+   // Columns 1..5
+   let xPos=padX+colW[0];
+   item.lines.forEach((linesArr,ci)=>{
+    // Vertical grid line
+    ctx.strokeStyle='#eceef2';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(xPos,curY);ctx.lineTo(xPos,curY+item.h);ctx.stroke();
+
+    ctx.textBaseline='top';
+    ctx.font=(ci===1&&!item.empty)?fontBold:fontBody;
+    if(item.empty)ctx.fillStyle='#a1a1aa';
+    else if(item.meta.done)ctx.fillStyle='#8e8e93';
+    else if(ci===1&&item.meta.prio==='urgent')ctx.fillStyle='#c81e1e';
+    else if(ci===1&&item.meta.prio==='high')ctx.fillStyle='#b45309';
+    else ctx.fillStyle='#1d1d1f';
+
+    linesArr.forEach((ln,li)=>{
+     ctx.fillText(ln,xPos+cellPadX,curY+cellPadY+li*lineH);
+    });
+    xPos+=colW[ci+1];
+   });
+   curY+=item.h;
+  });
+
+  ctx.restore();
+  // Outer rounded table border
+  roundRect(padX,tblY,tblW,tblH,20);
+  ctx.strokeStyle='rgba(0,0,0,0.12)';ctx.lineWidth=1.5;ctx.stroke();
+
+  // Footer caption
+  ctx.fillStyle='#86868b';
+  ctx.font='500 18px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
+  ctx.textBaseline='middle';
+  ctx.fillText('Xuất từ Lịch Công Tác Pro',padX+6,tblY+tblH+footH/2);
+  ctx.textAlign='right';
+  ctx.fillText(`Cập nhật: ${fmtFull(new Date())}`,W-padX-6,tblY+tblH+footH/2);
+  ctx.textAlign='left';
+
+  const blob=await new Promise(res=>canvas.toBlob(res,'image/png',1));
+  if(!blob){toast('Không thể tạo ảnh PNG.');return;}
+  const fname=`Lich_cong_tac_${type==='month'?'thang':'tuan'}_${key(start)}.png`;
+  if(window.__apShareBlob){await window.__apShareBlob(blob,fname,'image/png','Ảnh Lịch Công Tác');}
+  else{
+   const url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download=fname;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),8000);
+  }
+ }
+ window.__apExportWeekPng=exportWeekToPng;
+
+ // Wire Quick & Drawer PNG / ICS buttons
+ function getCurrentRefWeekStart(){
+  const now=new Date();
+  const ref=(now.getMonth()===current.getMonth()&&now.getFullYear()===current.getFullYear())?now:new Date(current.getFullYear(),current.getMonth(),1);
+  return monday(ref);
+ }
+ ['quickPngBtn','exportWeekPngBtn'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.addEventListener('click',()=>exportWeekToPng(getCurrentRefWeekStart(),'week'));
+ });
+ ['quickIcsBtn','exportWeekIcsBtn'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.addEventListener('click',()=>{
+   const st=getCurrentRefWeekStart(), en=new Date(st);en.setDate(en.getDate()+6);
+   exportRangeIcs(st,en,'week');
+  });
+ });
+
+ // 8. Enhance rendered Week tables with Apple Pro controls (Done, Priority, .ics, Copy Week, Week PNG, Filter)
+ function applyWeekFilter(){
+  const tables=weeksEl.querySelectorAll('table[data-day]');
+  tables.forEach(tbl=>{
+   const k=tbl.dataset.day;
+   const dataRows=tbl.querySelectorAll('tr[data-ap-row]');
+   dataRows.forEach(tr=>{
+    const ri=Number(tr.dataset.apRow);
+    const barTr=tr.nextElementSibling;
+    const rowData=getData(k)[ri]||['','','','',''];
+    const hasContent=rowData.some(v=>v.trim());
+    const meta=getItemMeta(k,ri);
+    let show=true;
+    if(activeFilter==='pending')show=hasContent && !meta.done;
+    else if(activeFilter==='priority')show=hasContent && (meta.prio==='high'||meta.prio==='urgent');
+    tr.classList.toggle('ap-row-hidden',!show);
+    if(barTr && barTr.dataset.apBar==='1')barTr.classList.toggle('ap-row-hidden',!show);
+   });
+  });
+ }
+
+ document.querySelectorAll('[data-ap-filter]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+   activeFilter=btn.dataset.apFilter;
+   document.querySelectorAll('[data-ap-filter]').forEach(b=>b.classList.toggle('active',b===btn));
+   if(view!=='week')showView('week');
+   applyWeekFilter();
+  });
+ });
+
+ function enhanceWeekView(){
+  updateViewingMonth();
+  updateHeroSummary();
+
+  const weekCards=weeksEl.querySelectorAll('.week');
+  weekCards.forEach((weekEl,wi)=>{
+   // Remove old rainbow pastel inline bg & wrap tables in horizontal scroll container
+   weekEl.style.background='';
+   const head=weekEl.querySelector('.weekhead');
+   const firstTable=weekEl.querySelector('table[data-day]');
+   const lastTable=weekEl.querySelectorAll('table[data-day]');
+   const wkStart=firstTable?parseKey(firstTable.dataset.day):null;
+   const wkEnd=lastTable.length?parseKey(lastTable[lastTable.length-1].dataset.day):null;
+
+   if(head && wkStart && wkEnd && !head.dataset.apEnhanced){
+    head.dataset.apEnhanced='1';
+    const fmtS=d=>`${pad(d.getDate())}/${pad(d.getMonth()+1)}`;
+    const accent=WEEK_ACCENTS[wi%WEEK_ACCENTS.length];
+    head.replaceChildren();
+    const titleWrap=node('span',undefined,'ap-week-title');
+    const dot=node('span',undefined,'ap-week-dot');dot.style.background=accent;
+    titleWrap.append(dot,document.createTextNode(`Tuần ${wi+1} · ${fmtS(wkStart)} – ${fmtS(wkEnd)}`));
+    const acts=node('span',undefined,'ap-week-actions');
+    const bPng=node('button','🖼️ Ảnh','ap-mini-btn');bPng.type='button';bPng.title='Xuất tuần này thành ảnh PNG gửi Zalo';
+    bPng.onclick=()=>exportWeekToPng(wkStart,'week');
+    const bIcs=node('button','📆 .ics','ap-mini-btn');bIcs.type='button';bIcs.title='Xuất cả tuần vào Lịch iPhone';
+    bIcs.onclick=()=>exportRangeIcs(wkStart,wkEnd,'week');
+    const bCopy=node('button','📋 Tuần sau','ap-mini-btn');bCopy.type='button';bCopy.title='Sao chép các việc tuần này sang tuần sau';
+    bCopy.onclick=()=>copyWeekToNext(wkStart);
+    acts.append(bPng,bIcs,bCopy);
+    head.append(titleWrap,acts);
+   }
+
+   // Wrap tables inside .week-scroll so header stays crisp & non-scrolling
+   if(!weekEl.querySelector('.week-scroll')){
+    const scroller=node('div',undefined,'week-scroll');
+    Array.from(weekEl.querySelectorAll('table')).forEach(t=>{
+     t.style.backgroundColor='';
+     scroller.append(t);
+    });
+    weekEl.append(scroller);
+   }
+
+   // Enhance each day table
+   weekEl.querySelectorAll('table[data-day]').forEach(tbl=>{
+    const k=tbl.dataset.day;
+    // Add HÔM NAY pill badge on today's header
+    if(tbl.id==='today'){
+     const dh=tbl.querySelector('.dayhead');
+     if(dh && !dh.querySelector('.ap-today-badge')){
+      dh.prepend(node('span','HÔM NAY','ap-today-badge'));
+     }
+    }
+    const allTr=Array.from(tbl.querySelectorAll('tr'));
+    // Row 0 = dayhead, Row 1 = th headers, then pairs: (editor tr, remind tr)
+    let ri=0;
+    for(let idx=2;idx<allTr.length;idx+=2){
+     const edTr=allTr[idx], barTr=allTr[idx+1];
+     if(!edTr||!barTr)continue;
+     edTr.dataset.apRow=String(ri);
+     barTr.dataset.apBar='1';
+
+     const applyRowVisual=()=>{
+      const m=getItemMeta(k,ri);
+      edTr.classList.toggle('ap-task-done',m.done);
+      edTr.classList.toggle('ap-prio-high',m.prio==='high');
+      edTr.classList.toggle('ap-prio-urgent',m.prio==='urgent');
+     };
+     applyRowVisual();
+
+     // Live hero summary update when typing
+     edTr.querySelectorAll('input.entry,textarea.entry').forEach(inp=>{
+      inp.addEventListener('input',()=>updateHeroSummary());
+     });
+
+     const td=barTr.querySelector('td');
+     if(td && !td.dataset.apBarDone){
+      td.dataset.apBarDone='1';
+      const oldRemBtn=td.querySelector('.remindbtn');
+      const wrap=node('div',undefined,'ap-row-bar');
+      const curRowIndex=ri;
+
+      // Done toggle
+      const doneBtn=node('button','','ap-done-btn');doneBtn.type='button';
+      const syncDoneBtn=()=>{
+       const m=getItemMeta(k,curRowIndex);
+       doneBtn.textContent=m.done?'✓ Đã xong':'○ Xong';
+       doneBtn.classList.toggle('is-done',m.done);
+      };
+      syncDoneBtn();
+      doneBtn.onclick=()=>{
+       const m=getItemMeta(k,curRowIndex);
+       updateItemMeta(k,curRowIndex,{done:!m.done});
+       syncDoneBtn();applyRowVisual();applyWeekFilter();
+      };
+
+      // Priority cycler
+      const prioBtn=node('button','','ap-prio-btn');prioBtn.type='button';
+      const syncPrioBtn=()=>{
+       const m=getItemMeta(k,curRowIndex);
+       prioBtn.classList.remove('prio-high','prio-urgent');
+       if(m.prio==='urgent'){prioBtn.textContent='🔴 Khẩn cấp';prioBtn.classList.add('prio-urgent');}
+       else if(m.prio==='high'){prioBtn.textContent='🟠 Quan trọng';prioBtn.classList.add('prio-high');}
+       else{prioBtn.textContent='⚪ Ưu tiên';}
+      };
+      syncPrioBtn();
+      prioBtn.onclick=()=>{
+       const m=getItemMeta(k,curRowIndex);
+       const next=m.prio===''?'high':m.prio==='high'?'urgent':'';
+       updateItemMeta(k,curRowIndex,{prio:next});
+       syncPrioBtn();applyRowVisual();applyWeekFilter();
+      };
+
+      // Apple Calendar (.ics) single-task export
+      const icsBtn=node('button','📆 Lịch iPhone','ap-ics-btn');icsBtn.type='button';
+      icsBtn.title='Thêm công việc này vào Lịch iPhone để đổ chuông khi khóa máy';
+      icsBtn.onclick=()=>exportSingleTaskIcs(k,curRowIndex);
+
+      wrap.append(doneBtn,prioBtn);
+      if(oldRemBtn)wrap.append(oldRemBtn);
+      wrap.append(icsBtn);
+      td.prepend(wrap);
+     }
+     ri++;
+    }
+   });
+  });
+
+  // Hide filter bar when not in week view
+  const fb=document.getElementById('weekFilterBar');
+  if(fb)fb.classList.toggle('hidden',view!=='week');
+  applyWeekFilter();
+ }
+
+ // Hook into global render & showView
+ const prevRender=window.render;
+ if(typeof prevRender==='function'){
+  window.render=function(){
+   prevRender.apply(this,arguments);
+   enhanceWeekView();
+  };
+ }
+ const prevShowView=window.showView;
+ if(typeof prevShowView==='function'){
+  window.showView=function(v){
+   prevShowView.apply(this,arguments);
+   updateViewingMonth();
+   updateHeroSummary();
+   const fb=document.getElementById('weekFilterBar');
+   if(fb)fb.classList.toggle('hidden',v!=='week');
+  };
+ }
+
+ // Run once right away on initial render
+ enhanceWeekView();
 })();
 </script>
 </body></html>
